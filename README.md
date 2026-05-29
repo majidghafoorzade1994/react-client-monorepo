@@ -1,159 +1,116 @@
-# Turborepo starter
+# React Client Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+A TypeScript client starter kit for sharing React Native-first screens, layouts,
+and route definitions across web and native apps.
 
-## Using this example
+The workspace uses npm workspaces and Turborepo. The web app renders shared
+React Native components through Vite and `react-native-web`; the mobile app
+renders the same route map through React Navigation.
 
-Run the following command:
+## Workspace
 
-```sh
-npx create-turbo@latest
+```text
+apps/
+  web/       Vite + React DOM + React Router + react-native-web
+  mobile/    React Native CLI app + React Navigation
+packages/
+  app/       Shared routes, layouts, screens, and router abstraction
 ```
 
-## What's inside?
+## What Is Shared
 
-This Turborepo includes the following packages/apps:
+- Route definitions live in `packages/app/src/routes.tsx`.
+- Screens live in `packages/app/src/screens`.
+- Layouts live in `packages/app/src/layouts`.
+- Shared navigation APIs live in `packages/app/src/router`.
+- Apps provide platform-specific router adapters:
+  - `apps/web/src/router/WebRouter.tsx` uses React Router.
+  - `apps/mobile/src/router/NativeRouter.tsx` uses React Navigation.
 
-### Apps and Packages
+Shared screens call `useAppRouter()` instead of importing a platform router
+directly. That keeps navigation code portable between web and native.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+## Requirements
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+- Node.js 22.11.0 or newer is recommended because the React Native app declares
+  that engine range.
+- npm 11.11.0 is the configured package manager.
+- Android Studio or Xcode are required only when running native builds.
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+## Install
 
 ```sh
-cd my-turborepo
-turbo build
+npm install
 ```
 
-Without global `turbo`, use your package manager:
+## Development
+
+Run every workspace that has a `dev` task:
 
 ```sh
-cd my-turborepo
-npx turbo build
-npm dlx turbo build
-npm exec turbo build
+npm run dev
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Run only the web app:
 
 ```sh
-turbo build --filter=docs
+npm run dev -- --filter=web
 ```
 
-Without global `turbo`:
+Run only the mobile Metro server:
 
 ```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
+npm run dev -- --filter=mobile
 ```
 
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Platform-specific mobile commands can be run from the root with npm workspace
+selection:
 
 ```sh
-cd my-turborepo
-turbo dev
+npm --workspace mobile run android
+npm --workspace mobile run ios
+npm --workspace mobile run start
 ```
 
-Without global `turbo`, use your package manager:
+## Build, Lint, And Format
 
 ```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
+npm run build
+npm run lint
+npm run format
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+The root `build` and `lint` scripts are Turborepo tasks. The web app currently
+has a production build; the mobile app provides native run, Metro, lint, and test
+scripts.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Adding A Route
 
-```sh
-turbo dev --filter=web
+1. Create a screen in `packages/app/src/screens`.
+2. Add it to `packages/app/src/routes.tsx`.
+3. Choose an existing layout or create one in `packages/app/src/layouts`.
+
+Example:
+
+```tsx
+export const routes = {
+  "/": {
+    screen: HomeScreen,
+    layout: AppLayout,
+  },
+  "/details": {
+    screen: DetailsScreen,
+    layout: BareLayout,
+  },
+} satisfies RouteMap;
 ```
 
-Without global `turbo`:
+The web and mobile apps consume the same route map, so new routes become
+available on both platforms through their router adapters.
 
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
+## Notes
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- Web aliases `react-native` to `react-native-web` in `apps/web/vite.config.ts`.
+- Mobile Metro watches the workspace root so `@repo/app` changes are picked up
+  during development.
+- `@repo/app` is private and exported directly from TypeScript source.
