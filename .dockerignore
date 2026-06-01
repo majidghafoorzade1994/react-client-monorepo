@@ -1,0 +1,13 @@
+.git
+.turbo
+node_modules
+**/node_modules
+**/dist
+**/build
+**/.DS_Store
+*.log
+npm-debug.log*
+Dockerfile
+docker-compose*.yml
+docs
+apps/mobile

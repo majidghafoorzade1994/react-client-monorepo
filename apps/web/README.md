@@ -48,6 +48,18 @@ npm run preview
 The build runs TypeScript project references first, then creates the Vite
 production bundle.
 
+## Docker
+
+From the repository root:
+
+```sh
+docker build -t react-client-web .
+docker run --rm -p 8080:8080 react-client-web
+```
+
+See [Web Deployment](../../docs/web-deployment.md) for production deployment
+details.
+
 ## Lint
 
 ```sh

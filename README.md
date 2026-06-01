@@ -13,6 +13,7 @@ app renders the same route map through React Navigation.
 - [Project Overview](./docs/project-overview.md)
 - [Setup Development Environment](./docs/setup-development-environment.md)
 - [Remote Config and Translations](./docs/remote-config-and-translations.md)
+- [Web Deployment](./docs/web-deployment.md)
 - [Web App](./apps/web/README.md)
 - [Mobile App](./apps/mobile/README.md)
 
