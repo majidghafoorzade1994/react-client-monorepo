@@ -1,4 +1,4 @@
-import type { RouteMap } from "./router";
+import type { RouteMap } from "@repo/config";
 import { AppLayout, BareLayout } from "./layouts";
 import { DetailsScreen } from "./screens/DetailsScreen";
 import { HomeScreen } from "./screens/HomeScreen";

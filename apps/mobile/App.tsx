@@ -4,8 +4,12 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { routes } from '@repo/app';
+import { AppI18nProvider } from '@repo/config';
+import { appI18nConfig, routes } from '@repo/app';
 import { NativeRouter } from './src/router/NativeRouter';
+
+const remoteConfigUrl = undefined;
+const remoteConfigVersion = undefined;
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -34,7 +38,13 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      <NativeRouter routes={routes} />
+      <AppI18nProvider
+        {...appI18nConfig}
+        manifestUrl={remoteConfigUrl}
+        manifestVersion={remoteConfigVersion}
+      >
+        <NativeRouter routes={routes} />
+      </AppI18nProvider>
     </View>
   );
 }

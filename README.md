@@ -23,6 +23,8 @@ packages/
 - Screens live in `packages/app/src/screens`.
 - Layouts live in `packages/app/src/layouts`.
 - Shared navigation APIs live in `packages/app/src/router`.
+- Shared translations and remote config caching live in
+  `packages/app/src/i18n` and `packages/app/src/config`.
 - Apps provide platform-specific router adapters:
   - `apps/web/src/router/WebRouter.tsx` uses React Router.
   - `apps/mobile/src/router/NativeRouter.tsx` uses React Navigation.
@@ -107,6 +109,17 @@ export const routes = {
 
 The web and mobile apps consume the same route map, so new routes become
 available on both platforms through their router adapters.
+
+## Translations And Remote Config
+
+The app initializes i18next from local translations, restores cached remote
+translations from storage, then refreshes a versioned remote manifest in the
+background. Native uses MMKV for the cache; web uses IndexedDB for larger
+translation/config payloads.
+
+See `docs/remote-config-and-translations.md` for the manifest format, version
+query params, and the generic future config structure for domains such as
+advertisements.
 
 ## Notes
 

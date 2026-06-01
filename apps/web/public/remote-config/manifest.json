@@ -1,0 +1,15 @@
+{
+  "version": "local-demo-1",
+  "translations": {
+    "en": {
+      "url": "/remote-config/translations/en.json",
+      "version": "local-demo-3"
+    }
+  },
+  "configs": {
+    "advertisements": {
+      "url": "/remote-config/configs/advertisements.json",
+      "version": "local-demo-1"
+    }
+  }
+}

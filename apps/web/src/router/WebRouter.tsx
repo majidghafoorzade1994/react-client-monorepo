@@ -7,7 +7,7 @@ import {
   type RoutePath,
   type RouteDefinition,
   type RouterActions,
-} from "@repo/app";
+} from "@repo/config";
 
 export const WebRouter = ({ routes }: { routes: RouteMap }) => {
   const router = useMemo(

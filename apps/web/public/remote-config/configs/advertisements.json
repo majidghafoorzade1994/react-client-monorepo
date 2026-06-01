@@ -1,0 +1,11 @@
+{
+  "placements": [
+    {
+      "id": "home-banner",
+      "enabled": true,
+      "title": "Sample campaign",
+      "imageUrl": "https://example.com/sample-campaign.png",
+      "targetUrl": "https://example.com"
+    }
+  ]
+}

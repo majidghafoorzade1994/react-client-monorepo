@@ -10,5 +10,11 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*"
+  },
+  "dependencies": {
+    "@repo/config": "*",
+    "i18next": "^26.3.0",
+    "react-i18next": "^17.0.8",
+    "react-native-mmkv": "^4.3.1"
   }
 }

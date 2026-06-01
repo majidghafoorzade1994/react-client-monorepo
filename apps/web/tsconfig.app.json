@@ -5,6 +5,10 @@
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "types": ["vite/client"],
+    "paths": {
+      "@repo/app": ["../../packages/app/src"],
+      "@repo/config": ["../../packages/config/src"]
+    },
     "skipLibCheck": true,
 
     /* Bundler mode */

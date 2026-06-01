@@ -14,7 +14,7 @@ import {
   type RoutePath,
   type RouteDefinition,
   type RouterActions,
-} from '@repo/app';
+} from '@repo/config';
 
 type NativeRouteName = string;
 type NativeRouteParams = Record<NativeRouteName, undefined>;

@@ -1,0 +1,23 @@
+{
+  "common": {
+    "appName": "Remote Starter Kit",
+    "nav": {
+      "home": "Remote Home (jalal)",
+      "details": "Remote Details"
+    },
+    "actions": {
+      "back": "Remote Back"
+    }
+  },
+  "home": {
+    "kicker": "Remote translation",
+    "title": "Home from remote config",
+    "body": "This text was loaded from the sample remote translation file after startup.",
+    "openDetails": "Open remote details"
+  },
+  "details": {
+    "kicker": "Remote translation",
+    "title": "Details from remote config",
+    "body": "This details copy was refreshed through the manifest-driven translation cache."
+  }
+}

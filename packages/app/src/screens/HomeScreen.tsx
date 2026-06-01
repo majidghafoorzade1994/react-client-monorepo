@@ -1,23 +1,22 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useAppRouter } from "../router";
+import { useTranslation } from "react-i18next";
+import { useAppRouter } from "@repo/config";
 
 export const HomeScreen = () => {
   const router = useAppRouter();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.kicker}>Shared route</Text>
-      <Text style={styles.title}>Home</Text>
-      <Text style={styles.body}>
-        This screen lives in @repo/app and navigates through the shared router
-        abstraction.
-      </Text>
+      <Text style={styles.kicker}>{t("home.kicker")}</Text>
+      <Text style={styles.title}>{t("home.title")}</Text>
+      <Text style={styles.body}>{t("home.body")}</Text>
       <Pressable
         accessibilityRole="button"
         onPress={() => router.navigate("/details")}
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
-        <Text style={styles.buttonText}>Open details</Text>
+        <Text style={styles.buttonText}>{t("home.openDetails")}</Text>
       </Pressable>
     </View>
   );

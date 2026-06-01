@@ -1,11 +1,21 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { routes } from "@repo/app";
+import { AppI18nProvider } from "@repo/config";
+import { appI18nConfig, routes } from "@repo/app";
 import { WebRouter } from "./router/WebRouter";
 import "./global.css";
 
+const remoteConfigUrl = import.meta.env.VITE_REMOTE_CONFIG_URL;
+const remoteConfigVersion = import.meta.env.VITE_REMOTE_CONFIG_VERSION;
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <WebRouter routes={routes} />
+    <AppI18nProvider
+      {...appI18nConfig}
+      manifestUrl={remoteConfigUrl}
+      manifestVersion={remoteConfigVersion}
+    >
+      <WebRouter routes={routes} />
+    </AppI18nProvider>
   </StrictMode>,
 );

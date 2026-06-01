@@ -1,31 +1,30 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useAppRouter } from "../router";
+import { useTranslation } from "react-i18next";
+import { useAppRouter } from "@repo/config";
 
 export const DetailsScreen = () => {
   const router = useAppRouter();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.kicker}>Shared route</Text>
-      <Text style={styles.title}>Details</Text>
-      <Text style={styles.body}>
-        The same route map is rendered by React Router on web and React
-        Navigation on native.
-      </Text>
+      <Text style={styles.kicker}>{t("details.kicker")}</Text>
+      <Text style={styles.title}>{t("details.title")}</Text>
+      <Text style={styles.body}>{t("details.body")}</Text>
       <View style={styles.actions}>
         <Pressable
           accessibilityRole="button"
           onPress={router.back}
           style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
         >
-          <Text style={styles.secondaryButtonText}>Back</Text>
+          <Text style={styles.secondaryButtonText}>{t("common.actions.back")}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
           onPress={() => router.navigate("/", { replace: true })}
           style={({ pressed }) => [styles.button, pressed && styles.pressed]}
         >
-          <Text style={styles.buttonText}>Home</Text>
+          <Text style={styles.buttonText}>{t("common.nav.home")}</Text>
         </Pressable>
       </View>
     </View>

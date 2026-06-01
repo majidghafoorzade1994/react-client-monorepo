@@ -15,7 +15,8 @@
     "isolatedModules": true,
     "noEmit": true,
     "paths": {
-      "@repo/app": ["./packages/app/src"]
+      "@repo/app": ["./packages/app/src"],
+      "@repo/config": ["./packages/config/src"]
     }
   },
   "exclude": ["node_modules", "dist", "build", ".turbo"]

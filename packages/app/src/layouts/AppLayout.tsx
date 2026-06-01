@@ -1,9 +1,11 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useAppRouter } from "../router";
-import type { LayoutComponent } from "../router";
+import { useTranslation } from "react-i18next";
+import { useAppRouter } from "@repo/config";
+import type { LayoutComponent } from "@repo/config";
 
 export const AppLayout: LayoutComponent = ({ children }) => {
   const router = useAppRouter();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
@@ -16,7 +18,7 @@ export const AppLayout: LayoutComponent = ({ children }) => {
             pressed && styles.pressed,
           ]}
         >
-          <Text style={styles.brandText}>Starter Kit</Text>
+          <Text style={styles.brandText}>{t("common.appName")}</Text>
         </Pressable>
         <View style={styles.nav}>
           <Pressable
@@ -27,7 +29,7 @@ export const AppLayout: LayoutComponent = ({ children }) => {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.navText}>Home</Text>
+            <Text style={styles.navText}>{t("common.nav.home")}</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -37,7 +39,7 @@ export const AppLayout: LayoutComponent = ({ children }) => {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.navText}>Details</Text>
+            <Text style={styles.navText}>{t("common.nav.details")}</Text>
           </Pressable>
         </View>
       </View>
