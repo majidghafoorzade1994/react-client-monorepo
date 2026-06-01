@@ -16,6 +16,8 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@repo/app": path.resolve(__dirname, "../../packages/app/src"),
+      "@repo/config": path.resolve(__dirname, "../../packages/config/src"),
       "@shared": path.resolve(__dirname, "../../packages/app/src"),
       "react-native-safe-area-context/lib/module/NativeSafeAreaProvider":
         path.resolve(safeAreaContextPath, "NativeSafeAreaProvider.web.js"),
@@ -45,7 +47,7 @@ export default defineConfig({
       "Cache-Control": "no-store",
     },
     fs: {
-      allow: [".."],
+      allow: ["../.."],
     },
   },
   preview: {
