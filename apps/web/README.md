@@ -15,11 +15,14 @@ routes with React Router and `react-native-web`.
 
 ## Entry Points
 
-- `src/main.tsx` mounts the app and passes shared routes to `WebRouter`.
+- `src/main.tsx` mounts the app, configures i18n/remote config, and passes
+  shared routes to `WebRouter`.
 - `src/router/WebRouter.tsx` converts the shared route map into React Router
   browser routes.
 - `vite.config.ts` aliases `react-native` to `react-native-web` and allows Vite
   to read the shared package from the workspace.
+- `public/remote-config` contains local demo remote config and translation
+  files.
 
 ## Development
 
@@ -53,6 +56,7 @@ npm run lint
 
 ## Shared App Contract
 
-The web app does not define screens directly. It imports `routes` from
-`@repo/app` and wraps each shared screen with `AppRouterProvider`, giving shared
-components a platform-neutral `navigate` and `back` API.
+The web app does not define product screens directly. It imports `routes` from
+`@repo/app`, uses router helpers from `@repo/config`, and wraps each shared
+screen with `AppRouterProvider`, giving shared components a platform-neutral
+`navigate` and `back` API.

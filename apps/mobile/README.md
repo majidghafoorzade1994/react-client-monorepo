@@ -16,7 +16,8 @@ The mobile workspace is a React Native CLI app that renders the shared
 ## Entry Points
 
 - `index.js` registers the native app.
-- `App.tsx` sets up safe areas, status bar styling, and renders `NativeRouter`.
+- `App.tsx` sets up safe areas, status bar styling, i18n/remote config, and
+  renders `NativeRouter`.
 - `src/router/NativeRouter.tsx` converts shared route paths into native stack
   screens and provides the shared router API.
 - `metro.config.js` watches the workspace root so edits in `packages/app` are
@@ -52,10 +53,10 @@ npm run lint
 
 ## Shared App Contract
 
-The mobile app imports `routes` from `@repo/app`. `NativeRouter` creates a stack
-screen for each shared route and exposes `navigate(path, options)` plus `back()`
-through `AppRouterProvider`, so shared screens can navigate without depending on
-React Navigation directly.
+The mobile app imports `routes` from `@repo/app` and router helpers from
+`@repo/config`. `NativeRouter` creates a stack screen for each shared route and
+exposes `navigate(path, options)` plus `back()` through `AppRouterProvider`, so
+shared screens can navigate without depending on React Navigation directly.
 
 ## Native Setup
 

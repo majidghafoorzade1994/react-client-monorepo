@@ -1,11 +1,20 @@
 # React Client Monorepo
 
-A TypeScript client starter kit for sharing React Native-first screens, layouts,
-and route definitions across web and native apps.
+A TypeScript starter kit for building one shared client experience across web
+and native mobile apps.
 
 The workspace uses npm workspaces and Turborepo. The web app renders shared
-React Native components through Vite and `react-native-web`; the mobile app
-renders the same route map through React Navigation.
+React Native-style components through Vite and `react-native-web`; the mobile
+app renders the same route map through React Navigation.
+
+## Documentation
+
+- [Getting Started](./docs/getting-started.md)
+- [Project Overview](./docs/project-overview.md)
+- [Setup Development Environment](./docs/setup-development-environment.md)
+- [Remote Config and Translations](./docs/remote-config-and-translations.md)
+- [Web App](./apps/web/README.md)
+- [Mobile App](./apps/mobile/README.md)
 
 ## Workspace
 
@@ -14,7 +23,10 @@ apps/
   web/       Vite + React DOM + React Router + react-native-web
   mobile/    React Native CLI app + React Navigation
 packages/
-  app/       Shared routes, layouts, screens, and router abstraction
+  app/       Shared screens, layouts, routes, and local translations
+  config/    Shared router contracts, i18n provider, and remote config
+docs/        Human-readable project guides
+scripts/     Local setup helpers
 ```
 
 ## What Is Shared
@@ -22,15 +34,16 @@ packages/
 - Route definitions live in `packages/app/src/routes.tsx`.
 - Screens live in `packages/app/src/screens`.
 - Layouts live in `packages/app/src/layouts`.
-- Shared navigation APIs live in `packages/app/src/router`.
-- Shared translations and remote config caching live in
-  `packages/app/src/i18n` and `packages/app/src/config`.
+- Local fallback translations live in `packages/app/src/i18n`.
+- Shared navigation contracts live in `packages/config/src/router`.
+- Shared i18n and remote config caching live in `packages/config/src/config`.
 - Apps provide platform-specific router adapters:
   - `apps/web/src/router/WebRouter.tsx` uses React Router.
   - `apps/mobile/src/router/NativeRouter.tsx` uses React Navigation.
 
-Shared screens call `useAppRouter()` instead of importing a platform router
-directly. That keeps navigation code portable between web and native.
+Shared screens call `useAppRouter()` from `@repo/config` instead of importing a
+platform router directly. That keeps navigation code portable between web and
+native.
 
 ## Requirements
 
@@ -117,13 +130,14 @@ translations from storage, then refreshes a versioned remote manifest in the
 background. Native uses MMKV for the cache; web uses IndexedDB for larger
 translation/config payloads.
 
-See `docs/remote-config-and-translations.md` for the manifest format, version
-query params, and the generic future config structure for domains such as
-advertisements.
+See [Remote Config and Translations](./docs/remote-config-and-translations.md)
+for the manifest format, version query params, and the generic config structure
+for domains such as advertisements.
 
 ## Notes
 
 - Web aliases `react-native` to `react-native-web` in `apps/web/vite.config.ts`.
 - Mobile Metro watches the workspace root so `@repo/app` changes are picked up
   during development.
-- `@repo/app` is private and exported directly from TypeScript source.
+- `@repo/app` and `@repo/config` are private workspace packages exported
+  directly from TypeScript source.
