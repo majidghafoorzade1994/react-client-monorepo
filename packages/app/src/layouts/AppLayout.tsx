@@ -41,6 +41,16 @@ export const AppLayout: LayoutComponent = ({ children }) => {
           >
             <Text style={styles.navText}>{t("common.nav.details")}</Text>
           </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.navigate("/wallet")}
+            style={({ pressed }) => [
+              styles.navButton,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.navText}>{t("common.nav.wallet")}</Text>
+          </Pressable>
         </View>
       </View>
       <View style={styles.content}>{children}</View>
@@ -75,6 +85,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
   },
   nav: {
+    flexWrap: "wrap",
     flexDirection: "row",
     gap: 8,
   },

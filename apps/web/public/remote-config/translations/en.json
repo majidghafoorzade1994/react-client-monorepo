@@ -2,7 +2,7 @@
   "common": {
     "appName": "Remote Starter Kit",
     "nav": {
-      "home": "Remote Home (jalal)",
+      "home": "Remote Home",
       "details": "Remote Details"
     },
     "actions": {

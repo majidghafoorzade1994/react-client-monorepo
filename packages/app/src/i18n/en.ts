@@ -1,10 +1,13 @@
+import { walletEn } from "../features/wallet/translations/en";
+
 export const en = {
   translation: {
     common: {
       appName: "Starter Kit",
       nav: {
-        home: "Home 2",
+        home: "Home",
         details: "Details",
+        wallet: "Wallet",
       },
       actions: {
         back: "Back",
@@ -21,5 +24,6 @@ export const en = {
       title: "Details",
       body: "The same route map is rendered by React Router on web and React Navigation on native.",
     },
+    ...walletEn,
   },
 };
