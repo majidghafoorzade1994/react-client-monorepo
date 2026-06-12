@@ -9,6 +9,7 @@ The mobile workspace is a React Native CLI app that renders the shared
 - React 19
 - React Navigation native stack
 - React Native Safe Area Context
+- Lucide React Native icons through shared `@repo/app` components
 - TypeScript
 - Jest
 - ESLint
@@ -57,6 +58,10 @@ The mobile app imports `routes` from `@repo/app` and router helpers from
 `@repo/config`. `NativeRouter` creates a stack screen for each shared route and
 exposes `navigate(path, options)` plus `back()` through `AppRouterProvider`, so
 shared screens can navigate without depending on React Navigation directly.
+
+The current shared route map includes `/`, `/details`, and `/wallet`. The
+`/wallet` route is supplied by a feature module in `@repo/app`, and native
+renders it through the same stack adapter as the base screens.
 
 ## Native Setup
 

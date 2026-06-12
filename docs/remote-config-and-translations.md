@@ -5,7 +5,10 @@ remote translations from storage, then refreshes a remote manifest in the
 background after startup.
 
 `@repo/app` provides the local fallback translations and default app i18n
-configuration.
+configuration. Feature modules can own their local translation fragments, then
+merge them into the app fallback bundle. The wallet feature does this from
+`packages/app/src/features/wallet/translations/en.ts` through
+`packages/app/src/i18n/en.ts`.
 
 ## Platform storage
 
@@ -73,13 +76,17 @@ Translation JSON should contain the `translation` namespace body:
   },
   "home": {
     "title": "Home"
+  },
+  "wallet": {
+    "title": "Wallet"
   }
 }
 ```
 
 ## Update flow
 
-1. Change local fallback translations in `packages/app/src/i18n`.
+1. Change local fallback translations in `packages/app/src/i18n` and any
+   feature-owned translation fragments under `packages/app/src/features`.
 2. Change local web demo files under `apps/web/public/remote-config`.
 3. Bump the changed file version in the manifest.
 4. Bump the manifest version when the manifest shape or file list changes.

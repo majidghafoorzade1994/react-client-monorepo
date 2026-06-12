@@ -14,7 +14,8 @@ scripts/    local development helpers
 
 The main idea is:
 
-1. Build screens and route definitions once in `packages/app`.
+1. Build screens, feature modules, and route definitions once in
+   `packages/app`.
 2. Keep shared infrastructure in `packages/config`.
 3. Render the same routes on web through React Router.
 4. Render the same routes on mobile through React Navigation.
@@ -56,12 +57,24 @@ The shared product layer.
 
 - `src/routes.tsx` defines every route path and the screen/layout for it.
 - `src/screens/` contains shared screens.
+- `src/features/` contains feature-owned pages, widgets, hooks, services,
+  model types, routes, and translations.
 - `src/layouts/` contains reusable screen wrappers.
 - `src/i18n/` contains local fallback translations and the default i18n config.
 - `src/index.ts` exports the public API consumed by apps.
 
 Put user-facing screens, layouts, and route registration here when they should
 work on both web and mobile.
+
+The current shared routes are:
+
+- `/` renders the home screen.
+- `/details` renders the details screen.
+- `/wallet` renders the wallet feature module.
+
+`AppLayout` provides the shared scrollable page shell and bottom icon navigation
+bar used by these routes. `BareLayout` is available for routes that should
+render without the app shell.
 
 ### `packages/config`
 
@@ -131,6 +144,26 @@ apps/mobile/index.js
 
 The route is then available to both apps.
 
+### Add a feature module
+
+Use a feature module when a domain owns more than a single standalone screen.
+The wallet feature is the reference structure:
+
+```text
+packages/app/src/features/wallet/
+  routes.tsx
+  pages/
+  widgets/
+  hooks/
+  services/
+  model/
+  translations/
+```
+
+Feature modules can export their own route map and translations. Spread the
+route map into `packages/app/src/routes.tsx`, and merge fallback translations in
+`packages/app/src/i18n/en.ts`.
+
 ### Add shared navigation from a screen
 
 Use `useAppRouter()` from `@repo/config`.
@@ -146,7 +179,8 @@ Shared screens should not import React Router or React Navigation directly.
 
 ### Add or update translations
 
-1. Update local fallback translations in `packages/app/src/i18n`.
+1. Update local fallback translations in `packages/app/src/i18n`, including any
+   feature translation modules under `packages/app/src/features`.
 2. Update remote translation files in
    `apps/web/public/remote-config/translations` for local web testing.
 3. Bump the relevant file version in

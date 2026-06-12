@@ -25,7 +25,7 @@ apps/
   web/       Vite + React DOM + React Router + react-native-web
   mobile/    React Native CLI app + React Navigation
 packages/
-  app/       Shared screens, layouts, routes, and local translations
+  app/       Shared screens, feature modules, layouts, routes, and translations
   config/    Shared router contracts, i18n provider, and remote config
 docs/        Project guides
 scripts/     Development helpers
@@ -37,6 +37,7 @@ Shared application code lives in `packages/app`.
 
 - Routes are defined in `packages/app/src/routes.tsx`.
 - Screens live in `packages/app/src/screens`.
+- Feature modules live in `packages/app/src/features`.
 - Layouts live in `packages/app/src/layouts`.
 - Local fallback translations live in `packages/app/src/i18n`.
 
@@ -54,6 +55,17 @@ The apps provide platform-specific router adapters:
 Shared screens should use `useAppRouter()` from `@repo/config` instead of
 importing React Router or React Navigation directly. That keeps screen logic
 portable between web and native.
+
+The starter currently includes three shared routes:
+
+- `/` for the home screen.
+- `/details` for the details screen.
+- `/wallet` for a wallet feature module.
+
+The wallet module shows the recommended structure for larger product domains:
+feature-owned routes, a page, widgets, a data hook, a service boundary, model
+types, and translations under one folder. `packages/app/src/i18n/en.ts` merges
+the wallet translations into the local fallback bundle.
 
 ## Main Commands
 

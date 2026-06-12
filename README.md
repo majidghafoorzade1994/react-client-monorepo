@@ -24,7 +24,7 @@ apps/
   web/       Vite + React DOM + React Router + react-native-web
   mobile/    React Native CLI app + React Navigation
 packages/
-  app/       Shared screens, layouts, routes, and local translations
+  app/       Shared screens, feature modules, layouts, routes, and translations
   config/    Shared router contracts, i18n provider, and remote config
 docs/        Human-readable project guides
 scripts/     Local setup helpers
@@ -34,6 +34,8 @@ scripts/     Local setup helpers
 
 - Route definitions live in `packages/app/src/routes.tsx`.
 - Screens live in `packages/app/src/screens`.
+- Feature-owned pages, widgets, hooks, services, models, routes, and
+  translations live under `packages/app/src/features`.
 - Layouts live in `packages/app/src/layouts`.
 - Local fallback translations live in `packages/app/src/i18n`.
 - Shared navigation contracts live in `packages/config/src/router`.
@@ -45,6 +47,11 @@ scripts/     Local setup helpers
 Shared screens call `useAppRouter()` from `@repo/config` instead of importing a
 platform router directly. That keeps navigation code portable between web and
 native.
+
+The current shared route map includes `/`, `/details`, and `/wallet`.
+`AppLayout` wraps shared routes in a scrollable page shell with a bottom icon
+navigation bar. The wallet route demonstrates the feature-module structure with
+its own page, widgets, hook, service, model types, and translations.
 
 ## Requirements
 
@@ -102,8 +109,10 @@ scripts.
 
 ## Adding A Route
 
-1. Create a screen in `packages/app/src/screens`.
-2. Add it to `packages/app/src/routes.tsx`.
+1. Create a screen in `packages/app/src/screens`, or create a feature module
+   under `packages/app/src/features/<feature>` for larger domains.
+2. Add the route to `packages/app/src/routes.tsx`, or export feature routes and
+   spread them into the root route map.
 3. Choose an existing layout or create one in `packages/app/src/layouts`.
 
 Example:
@@ -116,13 +125,23 @@ export const routes = {
   },
   "/details": {
     screen: DetailsScreen,
-    layout: BareLayout,
+    layout: AppLayout,
   },
+  ...walletRoutes,
 } satisfies RouteMap;
 ```
 
 The web and mobile apps consume the same route map, so new routes become
 available on both platforms through their router adapters.
+
+For larger domains, prefer the feature-module pattern used by wallet:
+
+1. Create `packages/app/src/features/<feature>/routes.tsx`.
+2. Keep feature screens under `pages`, composed UI under `widgets`, data hooks
+   under `hooks`, service boundaries under `services`, types under `model`, and
+   feature translations under `translations`.
+3. Spread the feature route map into `packages/app/src/routes.tsx`.
+4. Merge feature fallback translations into `packages/app/src/i18n/en.ts`.
 
 ## Translations And Remote Config
 
