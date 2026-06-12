@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import type { WalletTransaction } from "../model/types";
+import { appFontFamily } from "../../../theme/fonts";
 
 const formatMoney = (amount: number, currency: string) =>
   new Intl.NumberFormat("en", {
@@ -51,6 +52,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: "#1d2723",
+    fontFamily: appFontFamily,
     fontSize: 18,
     fontWeight: "800",
   },
@@ -75,14 +77,17 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "#1d2723",
+    fontFamily: appFontFamily,
     fontSize: 15,
     fontWeight: "700",
   },
   date: {
     color: "#63736c",
+    fontFamily: appFontFamily,
     fontSize: 13,
   },
   amount: {
+    fontFamily: appFontFamily,
     fontSize: 14,
     fontWeight: "800",
   },

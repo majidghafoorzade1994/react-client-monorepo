@@ -8,6 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-mobile.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-mobile.a */; };
+		0D5010012CFE000000000001 /* Sora-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010112CFE000000000001 /* Sora-Thin.ttf */; };
+		0D5010022CFE000000000001 /* Sora-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010122CFE000000000001 /* Sora-ExtraLight.ttf */; };
+		0D5010032CFE000000000001 /* Sora-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010132CFE000000000001 /* Sora-Light.ttf */; };
+		0D5010042CFE000000000001 /* Sora-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010142CFE000000000001 /* Sora-Regular.ttf */; };
+		0D5010052CFE000000000001 /* Sora-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010152CFE000000000001 /* Sora-Medium.ttf */; };
+		0D5010062CFE000000000001 /* Sora-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010162CFE000000000001 /* Sora-SemiBold.ttf */; };
+		0D5010072CFE000000000001 /* Sora-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010172CFE000000000001 /* Sora-Bold.ttf */; };
+		0D5010082CFE000000000001 /* Sora-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0D5010182CFE000000000001 /* Sora-ExtraBold.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -15,6 +23,14 @@
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* mobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D5010112CFE000000000001 /* Sora-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-Thin.ttf"; sourceTree = "<group>"; };
+		0D5010122CFE000000000001 /* Sora-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-ExtraLight.ttf"; sourceTree = "<group>"; };
+		0D5010132CFE000000000001 /* Sora-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-Light.ttf"; sourceTree = "<group>"; };
+		0D5010142CFE000000000001 /* Sora-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-Regular.ttf"; sourceTree = "<group>"; };
+		0D5010152CFE000000000001 /* Sora-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-Medium.ttf"; sourceTree = "<group>"; };
+		0D5010162CFE000000000001 /* Sora-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-SemiBold.ttf"; sourceTree = "<group>"; };
+		0D5010172CFE000000000001 /* Sora-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-Bold.ttf"; sourceTree = "<group>"; };
+		0D5010182CFE000000000001 /* Sora-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sora-ExtraBold.ttf"; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = mobile/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = mobile/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = mobile/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -38,9 +54,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0D5010202CFE000000000001 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				0D5010112CFE000000000001 /* Sora-Thin.ttf */,
+				0D5010122CFE000000000001 /* Sora-ExtraLight.ttf */,
+				0D5010132CFE000000000001 /* Sora-Light.ttf */,
+				0D5010142CFE000000000001 /* Sora-Regular.ttf */,
+				0D5010152CFE000000000001 /* Sora-Medium.ttf */,
+				0D5010162CFE000000000001 /* Sora-SemiBold.ttf */,
+				0D5010172CFE000000000001 /* Sora-Bold.ttf */,
+				0D5010182CFE000000000001 /* Sora-ExtraBold.ttf */,
+			);
+			path = mobile/Fonts;
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* mobile */ = {
 			isa = PBXGroup;
 			children = (
+				0D5010202CFE000000000001 /* Fonts */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -158,6 +190,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				0D5010012CFE000000000001 /* Sora-Thin.ttf in Resources */,
+				0D5010022CFE000000000001 /* Sora-ExtraLight.ttf in Resources */,
+				0D5010032CFE000000000001 /* Sora-Light.ttf in Resources */,
+				0D5010042CFE000000000001 /* Sora-Regular.ttf in Resources */,
+				0D5010052CFE000000000001 /* Sora-Medium.ttf in Resources */,
+				0D5010062CFE000000000001 /* Sora-SemiBold.ttf in Resources */,
+				0D5010072CFE000000000001 /* Sora-Bold.ttf in Resources */,
+				0D5010082CFE000000000001 /* Sora-ExtraBold.ttf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

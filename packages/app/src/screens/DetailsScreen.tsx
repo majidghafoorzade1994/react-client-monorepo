@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useAppRouter } from "@repo/config";
+import { appFontFamily } from "../theme/fonts";
 
 export const DetailsScreen = () => {
   const router = useAppRouter();
@@ -41,17 +42,20 @@ const styles = StyleSheet.create({
   },
   kicker: {
     color: "#3f6870",
+    fontFamily: appFontFamily,
     fontSize: 13,
     fontWeight: "700",
     textTransform: "uppercase",
   },
   title: {
     color: "#132326",
+    fontFamily: appFontFamily,
     fontSize: 38,
     fontWeight: "800",
   },
   body: {
     color: "#3d5155",
+    fontFamily: appFontFamily,
     fontSize: 17,
     lineHeight: 24,
     maxWidth: 520,
@@ -85,11 +89,13 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "#ffffff",
+    fontFamily: appFontFamily,
     fontSize: 16,
     fontWeight: "700",
   },
   secondaryButtonText: {
     color: "#132326",
+    fontFamily: appFontFamily,
     fontSize: 16,
     fontWeight: "700",
   },

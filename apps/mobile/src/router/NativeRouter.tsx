@@ -1,12 +1,10 @@
-import { useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  StackActions,
   createStaticNavigation,
-  useNavigation,
+  useNavigationContainerRef,
 } from '@react-navigation/native';
-import {
-  createNativeStackNavigator,
-  type NativeStackNavigationProp,
-} from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
   AppRouterProvider,
   RouteContent,
@@ -14,19 +12,46 @@ import {
   type RoutePath,
   type RouteDefinition,
   type RouterActions,
+  type ShellComponent,
 } from '@repo/config';
 
 type NativeRouteName = string;
 type NativeRouteParams = Record<NativeRouteName, undefined>;
 type NativeRouteMap = Record<RoutePath, NativeRouteName>;
+type NativeRouteNameMap = Record<NativeRouteName, RoutePath>;
 
-export const NativeRouter = ({ routes }: { routes: RouteMap }) => {
+const FragmentShell: ShellComponent = ({ children }) => <>{children}</>;
+
+export const NativeRouter = ({
+  routes,
+  Shell = FragmentShell,
+}: {
+  routes: RouteMap;
+  Shell?: ShellComponent;
+}) => {
+  const entries = useMemo(
+    () =>
+      Object.entries(routes) as Array<[RoutePath, RouteMap[RoutePath]]>,
+    [routes],
+  );
+  const routeNames = useMemo(
+    () => createNativeRouteNames(entries.map(([path]) => path)),
+    [entries],
+  );
+  const routeNameToPath = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(routeNames).map(([path, routeName]) => [
+          routeName,
+          path,
+        ]),
+      ) as NativeRouteNameMap,
+    [routeNames],
+  );
+  const navigationRef = useNavigationContainerRef<NativeRouteParams>();
+  const [path, setPath] = useState<RoutePath>(() => entries[0]?.[0] ?? '/');
+
   const Navigation = useMemo(() => {
-    const entries = Object.entries(routes) as Array<
-      [RoutePath, RouteMap[RoutePath]]
-    >;
-    const routeNames = createNativeRouteNames(entries.map(([path]) => path));
-
     const RootStack = createNativeStackNavigator<NativeRouteParams>({
       initialRouteName: entries[0] ? routeNames[entries[0][0]] : undefined,
       screenOptions: {
@@ -36,7 +61,7 @@ export const NativeRouter = ({ routes }: { routes: RouteMap }) => {
         entries.map(([path, route]) => [
           routeNames[path],
           {
-            screen: createNativeRouteScreen(route, routeNames),
+            screen: createNativeRouteScreen(route),
             linking: path,
             options: { title: getRouteTitle(path) },
           },
@@ -45,34 +70,26 @@ export const NativeRouter = ({ routes }: { routes: RouteMap }) => {
     });
 
     return createStaticNavigation(RootStack);
-  }, [routes]);
+  }, [entries, routeNames]);
 
-  return <Navigation />;
-};
+  useEffect(() => {
+    if (!routes[path]) {
+      setPath(entries[0]?.[0] ?? '/');
+    }
+  }, [entries, path, routes]);
 
-const createNativeRouteScreen = (
-  route: RouteDefinition,
-  routeNames: NativeRouteMap,
-) => {
-  const NativeRouteScreen = () => (
-    <NativeRouteShell route={route} routeNames={routeNames} />
-  );
+  const syncPath = useCallback(() => {
+    const routeName = navigationRef.getCurrentRoute()?.name;
+    const nextPath = routeName ? routeNameToPath[routeName] : undefined;
 
-  return NativeRouteScreen;
-};
-
-const NativeRouteShell = ({
-  route,
-  routeNames,
-}: {
-  route: RouteDefinition;
-  routeNames: NativeRouteMap;
-}) => {
-  const navigation =
-    useNavigation<NativeStackNavigationProp<NativeRouteParams>>();
+    if (nextPath) {
+      setPath(nextPath);
+    }
+  }, [navigationRef, routeNameToPath]);
 
   const router = useMemo<RouterActions>(
     () => ({
+      path,
       navigate: (path: RoutePath, options) => {
         const routeName = routeNames[path];
 
@@ -80,27 +97,47 @@ const NativeRouteShell = ({
           throw new Error(`No native route is registered for path "${path}".`);
         }
 
-        if (options?.replace) {
-          navigation.replace(routeName);
+        if (!navigationRef.isReady()) {
           return;
         }
 
-        navigation.navigate(routeName);
+        if (options?.replace) {
+          navigationRef.dispatch(StackActions.replace(routeName));
+          return;
+        }
+
+        navigationRef.navigate(routeName);
       },
       back: () => {
-        if (navigation.canGoBack()) {
-          navigation.goBack();
+        if (navigationRef.isReady() && navigationRef.canGoBack()) {
+          navigationRef.goBack();
         }
       },
     }),
-    [navigation, routeNames],
+    [navigationRef, path, routeNames],
   );
+
+  const route = routes[path];
 
   return (
     <AppRouterProvider value={router}>
-      <RouteContent route={route} />
+      <Shell showBottomNavbar={route?.showBottomNavbar ?? true}>
+        <Navigation
+          ref={navigationRef}
+          onReady={syncPath}
+          onStateChange={syncPath}
+        />
+      </Shell>
     </AppRouterProvider>
   );
+};
+
+const createNativeRouteScreen = (route: RouteDefinition) => {
+  const NativeRouteScreen = () => (
+    <RouteContent route={route} />
+  );
+
+  return NativeRouteScreen;
 };
 
 const createNativeRouteNames = (paths: RoutePath[]) => {

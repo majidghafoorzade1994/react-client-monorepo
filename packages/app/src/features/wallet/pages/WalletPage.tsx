@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useWalletOverview } from "../hooks/useWalletOverview";
 import { WalletBalanceCard } from "../widgets/WalletBalanceCard";
 import { WalletTransactionList } from "../widgets/WalletTransactionList";
+import { appFontFamily } from "../../../theme/fonts";
 
 export const WalletPage = () => {
   const { t } = useTranslation();
@@ -42,17 +43,20 @@ const styles = StyleSheet.create({
   },
   kicker: {
     color: "#36705c",
+    fontFamily: appFontFamily,
     fontSize: 13,
     fontWeight: "800",
     textTransform: "uppercase",
   },
   title: {
     color: "#17231f",
+    fontFamily: appFontFamily,
     fontSize: 34,
     fontWeight: "800",
   },
   body: {
     color: "#4f625b",
+    fontFamily: appFontFamily,
     fontSize: 16,
     lineHeight: 23,
     maxWidth: 560,
@@ -66,6 +70,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: "#4f625b",
+    fontFamily: appFontFamily,
     fontSize: 15,
   },
 });

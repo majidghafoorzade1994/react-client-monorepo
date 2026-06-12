@@ -5,7 +5,7 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import { AppI18nProvider } from '@repo/config';
-import { appI18nConfig, routes } from '@repo/app';
+import { AppShell, appI18nConfig, routes } from '@repo/app';
 import { NativeRouter } from './src/router/NativeRouter';
 
 const remoteConfigUrl = undefined;
@@ -43,7 +43,7 @@ function AppContent() {
         manifestUrl={remoteConfigUrl}
         manifestVersion={remoteConfigVersion}
       >
-        <NativeRouter routes={routes} />
+        <NativeRouter routes={routes} Shell={AppShell} />
       </AppI18nProvider>
     </View>
   );
