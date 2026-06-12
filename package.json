@@ -28,6 +28,7 @@
     "react-test-renderer": "19.2.3"
   },
   "dependencies": {
+    "@react-native-vector-icons/feather": "^13.1.2",
     "i18next": "^26.3.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",

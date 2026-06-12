@@ -16,6 +16,11 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@react-native-vector-icons/lucide": path.resolve(
+        __dirname,
+        "./src/vendor/react-native-vector-icons/lucide.tsx",
+      ),
+      "lucide-react-native": "lucide-react",
       "@repo/app": path.resolve(__dirname, "../../packages/app/src"),
       "@repo/config": path.resolve(__dirname, "../../packages/config/src"),
       "@shared": path.resolve(__dirname, "../../packages/app/src"),

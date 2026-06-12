@@ -19,3 +19,12 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+subprojects { subproject ->
+    if (subproject.name in ["react-native-mmkv", "react-native-nitro-modules"]) {
+        subproject.plugins.withId("com.android.library") {
+            subproject.android.externalNativeBuild.cmake.buildStagingDirectory =
+                    new File(rootProject.layout.buildDirectory.get().asFile, "cxx/${subproject.name}")
+        }
+    }
+}
